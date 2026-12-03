@@ -26,7 +26,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo, EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback, EntityPlatform
-from homeassistant.helpers.typing import UndefinedType
+from homeassistant.helpers.typing import Undefined
 
 from .const import (
     DOMAIN,
@@ -320,9 +320,9 @@ class UniledEntity(CoordinatorEntity[UniledUpdateCoordinator]):
         return self.feature.key or self.feature.attr
     
     @property
-    def name(self) -> str | UndefinedType | None:
+    def name(self) -> str | Undefined | None:
         """Return entity name"""
-        if (name := super().name) is None or isinstance(name, UndefinedType):
+        if (name := super().name) is None or name is Undefined:
             name = self.feature.name
         channel_name = self._channel_name
         # _LOGGER.warn("%s: Channel Name: %s - %s", self.feature.key, channel_name, name)
